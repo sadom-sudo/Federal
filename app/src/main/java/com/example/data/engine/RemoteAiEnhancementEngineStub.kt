@@ -76,3 +76,38 @@ class RemoteAiEnhancementEngineStub : PhotoEnhancementEngine {
 
             onProgress(0.85f, "İyileştirilmiş fotoğraf indiriliyor...")
 
+            val imgConn = (URL(outputUrl).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 20_000
+                readTimeout = 40_000
+            }
+            val enhancedBitmap = (try {
+                imgConn.inputStream.use { BitmapFactory.decodeStream(it) }
+            } finally {
+                imgConn.disconnect()
+            }) ?: throw IllegalStateException("İyileştirilmiş fotoğraf çözümlenemedi.")
+
+            onProgress(1.0f, "Tamamlandı")
+            EnhancementResult(
+                originalBitmap = source,
+                enhancedBitmap = enhancedBitmap,
+                mode = config.mode,
+                intensity = config.intensity,
+                processingTimeMs = System.currentTimeMillis() - startMs,
+                engineName = engineDisplayName,
+                width = enhancedBitmap.width,
+                height = enhancedBitmap.height
+            )
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun resizeForUpload(bitmap: Bitmap, maxEdgePx: Int): Bitmap {
+        val maxDim = maxOf(bitmap.width, bitmap.height)
+        if (maxDim <= maxEdgePx) return bitmap
+        val ratio = maxEdgePx.toFloat() / maxDim.toFloat()
+        val targetW = (bitmap.width * ratio).toInt().coerceAtLeast(1)
+        val targetH = (bitmap.height * ratio).toInt().coerceAtLeast(1)
+        return Bitmap.createScaledBitmap(bitmap, targetW, targetH, true)
+    }
+}
