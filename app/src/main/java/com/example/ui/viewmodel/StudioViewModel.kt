@@ -9,6 +9,7 @@ import com.example.R
 import com.example.data.engine.EnhancementResult
 import com.example.data.engine.LocalPhotoEnhancementEngine
 import com.example.data.engine.PhotoEnhancementEngine
+import com.example.data.engine.RemoteAiEnhancementEngineStub
 import com.example.data.model.EnhancementConfig
 import com.example.data.model.EnhancementMode
 import com.example.data.model.ExportFormat
@@ -61,8 +62,7 @@ data class StudioUiState(
 class StudioViewModel(application: Application) : AndroidViewModel(application) {
 
     private val localEngine = LocalPhotoEnhancementEngine()
-    // Swap this reference with a remote AI API implementation in Phase 2.
-    private val enhancementEngine: PhotoEnhancementEngine = localEngine
+    private val enhancementEngine: PhotoEnhancementEngine = RemoteAiEnhancementEngineStub()
 
     private val storageRepository = ImageStorageRepository(application.applicationContext)
     private val preferencesRepository = PreferencesRepository(application.applicationContext)
@@ -189,10 +189,6 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    /**
-     * Reopens a previously processed/saved photo from History directly in the Compare screen
-     * with both its original (Before) and enhanced (After) images intact.
-     */
     fun openHistoryInCompare(item: HistoryItem, onLoaded: () -> Unit) {
         viewModelScope.launch {
             _uiState.update { it.copy(processingState = ProcessingState.LoadingPhoto) }
@@ -250,7 +246,14 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
 
     fun updateEnhancementMode(mode: EnhancementMode) {
         _uiState.update {
-            it.copy(config = it.config.copy(mode = mode))
+            val autoFace = if (mode == EnhancementMode.FACE_ENHANCE) true else it.config.faceEnhance
+            it.copy(config = it.config.copy(mode = mode, faceEnhance = autoFace))
+        }
+    }
+
+    fun updateFaceEnhance(enabled: Boolean) {
+        _uiState.update {
+            it.copy(config = it.config.copy(faceEnhance = enabled))
         }
     }
 
@@ -330,11 +333,12 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
                     )
                 }
                 onCompleted()
-            }.onFailure {
+            }.onFailure { err ->
                 _uiState.update {
                     it.copy(
                         processingState = ProcessingState.Error(
-                            getApplication<Application>().getString(R.string.error_generic)
+                            err.message?.takeIf { msg -> msg.isNotBlank() }
+                                ?: getApplication<Application>().getString(R.string.error_generic)
                         )
                     )
                 }
