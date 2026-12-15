@@ -1,0 +1,6 @@
+{
+  "name": "FotoFix AI",
+  "description": "Profesyonel yapay zeka destekli Android fotograf iyilestirme, netlestirme ve yuz detay duzenleme uygulamasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
