@@ -1,29 +1,78 @@
 package com.example.data.engine
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.Base64
+import android.util.Base64.NO_WRAP
 import com.example.data.model.EnhancementConfig
+import com.example.data.model.EnhancementMode
+import kotlinx.coroutines.Dispatchers.IO
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.io.ByteArrayOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
 
-/**
- * Architectural extension point for future remote AI photo enhancement APIs
- * (e.g., Super-Resolution, Face Restoration, or Cloud Generative Enhancement).
- *
- * To activate a cloud API later:
- * 1. Implement the multipart upload & response decoding inside [enhance].
- * 2. Provide this engine instance to StudioViewModel instead of [LocalPhotoEnhancementEngine].
- */
-class RemoteAiEnhancementEngineStub(
-    private val fallbackEngine: PhotoEnhancementEngine = LocalPhotoEnhancementEngine()
-) : PhotoEnhancementEngine {
+class RemoteAiEnhancementEngineStub : PhotoEnhancementEngine {
 
-    override val engineDisplayName: String = "Uzak Yapay Zekâ API (Hazırlık)"
+    override val engineDisplayName: String = "FotoFix AI Bulut (Real-ESRGAN 2x)"
     override val isRemoteApi: Boolean = true
+
+    private val endpointUrl = "https://fotofix-api.kementhami52.workers.dev/enhance"
 
     override suspend fun enhance(
         source: Bitmap,
         config: EnhancementConfig,
         onProgress: (progress: Float, stageMessage: String) -> Unit
-    ): EnhancementResult {
-        // Delegating to local engine until remote API endpoint is connected in Phase 2.
-        return fallbackEngine.enhance(source, config, onProgress)
-    }
-}
+    ): EnhancementResult = withContext(IO) {
+        val startMs = System.currentTimeMillis()
+        onProgress(0.15f, "Fotoğraf hazırlanıyor...")
+
+        val prepared = resizeForUpload(source, maxEdgePx = 1280)
+        val baos = ByteArrayOutputStream()
+        prepared.compress(Bitmap.CompressFormat.JPEG, 88, baos)
+        val base64 = Base64.encodeToString(baos.toByteArray(), NO_WRAP)
+        val dataUri = "data:image/jpeg;base64,$base64"
+
+        onProgress(0.35f, "Güvenli sunucuya gönderiliyor...")
+
+        val payload = JSONObject().apply {
+            put("image", dataUri)
+            put("scale", 2)
+            put("faceEnhance", config.faceEnhance || config.mode == EnhancementMode.FACE_ENHANCE)
+        }
+
+        val conn = (URL(endpointUrl).openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = 20_000
+            readTimeout = 70_000
+            doOutput = true
+            setRequestProperty("Content-Type", "application/json; charset=utf-8")
+        }
+
+        try {
+            conn.outputStream.use { os ->
+                os.write(payload.toString().toByteArray(Charsets.UTF_8))
+            }
+
+            onProgress(0.65f, "Yapay zekâ fotoğrafı iyileştiriyor...")
+
+            val statusCode = conn.responseCode
+            val stream = if (statusCode in 200..299) conn.inputStream else conn.errorStream
+            val bodyText = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+            val json = runCatching { JSONObject(bodyText) }.getOrNull()
+
+            if (statusCode !in 200..299 || json?.optBoolean("ok", false) != true) {
+                val errMsg = json?.optString("error").orEmpty().ifBlank {
+                    "Sunucu hatası (HTTP $statusCode)"
+                }
+                throw IllegalStateException(errMsg)
+            }
+
+            val outputUrl = json.optString("outputUrl").orEmpty()
+            if (outputUrl.isBlank()) {
+                throw IllegalStateException("Sunucudan görsel bağlantısı alınamadı.")
+            }
+
+            onProgress(0.85f, "İyileştirilmiş fotoğraf indiriliyor...")
+
