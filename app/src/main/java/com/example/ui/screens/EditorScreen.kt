@@ -32,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -58,6 +59,7 @@ fun EditorScreen(
     onSelectMode: (EnhancementMode) -> Unit,
     onUpdateIntensity: (Float) -> Unit,
     onSelectUpscaleFactor: (Int) -> Unit,
+    onToggleFaceEnhance: (Boolean) -> Unit,
     onEnhanceClick: () -> Unit
 ) {
     val isBusy = uiState.processingState is ProcessingState.Processing ||
@@ -122,7 +124,6 @@ fun EditorScreen(
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                // Full-Frame Uncropped Photo Canvas
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -145,7 +146,6 @@ fun EditorScreen(
                     }
                 }
 
-                // Bottom Studio Enhancement Controls Panel
                 Surface(
                     shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
                     color = MaterialTheme.colorScheme.surfaceContainer,
@@ -159,7 +159,6 @@ fun EditorScreen(
                             .padding(horizontal = 20.dp, vertical = 18.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        // Mode Selector Row
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
                                 text = stringResource(R.string.editor_mode_section),
@@ -177,7 +176,30 @@ fun EditorScreen(
                             )
                         }
 
-                        // 2x / 4x Upscale Scale Picker when Upscale mode is active
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Yüz İyileştirme (AI)",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = "Portre ve eski fotoğraflarda yüz detaylarını netleştirir",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Switch(
+                                checked = uiState.config.faceEnhance,
+                                onCheckedChange = onToggleFaceEnhance,
+                                enabled = !isBusy
+                            )
+                        }
+
                         AnimatedVisibility(visible = uiState.config.mode == EnhancementMode.UPSCALE) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -194,7 +216,7 @@ fun EditorScreen(
                                         FilterChip(
                                             selected = uiState.config.upscaleFactor == factor,
                                             onClick = { onSelectUpscaleFactor(factor) },
-                                            label = { Text("${factor}x Büyüt") },
+                                            label = { Text(if (factor == 4) "4x (Test)" else "${factor}x Büyüt") },
                                             modifier = Modifier.testTag("upscale_factor_${factor}x")
                                         )
                                     }
@@ -202,7 +224,6 @@ fun EditorScreen(
                             }
                         }
 
-                        // Intensity Slider + Presets
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -252,7 +273,6 @@ fun EditorScreen(
                             }
                         }
 
-                        // Primary Enhance Action Button
                         Button(
                             onClick = onEnhanceClick,
                             enabled = uiState.sourceBitmap != null && !isBusy,
@@ -282,7 +302,6 @@ fun EditorScreen(
             }
         }
 
-        // Animated Processing Overlay
         val processing = uiState.processingState
         if (processing is ProcessingState.Processing) {
             ProcessingOverlay(
