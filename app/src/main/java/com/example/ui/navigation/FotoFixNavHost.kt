@@ -121,7 +121,6 @@ fun FotoFixAppRoot(
         ThemeMode.DARK -> true
     }
 
-    // Zero-permission Android Photo Picker (works reliably even when re-selecting the exact same photo)
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri ->
@@ -145,7 +144,6 @@ fun FotoFixAppRoot(
         )
     }
 
-    // Show error feedback in snackbar
     val errorState = uiState.processingState as? ProcessingState.Error
     LaunchedEffect(errorState) {
         if (errorState != null) {
@@ -154,7 +152,6 @@ fun FotoFixAppRoot(
         }
     }
 
-    // Show confirmation snackbar messages (gallery saved, history cleared)
     LaunchedEffect(uiState.snackbarMessage) {
         val message = uiState.snackbarMessage
         if (!message.isNullOrBlank()) {
@@ -311,6 +308,7 @@ fun FotoFixAppRoot(
                             onSelectMode = { mode -> viewModel.updateEnhancementMode(mode) },
                             onUpdateIntensity = { value -> viewModel.updateIntensity(value) },
                             onSelectUpscaleFactor = { factor -> viewModel.updateUpscaleFactor(factor) },
+                            onToggleFaceEnhance = { enabled -> viewModel.updateFaceEnhance(enabled) },
                             onEnhanceClick = {
                                 viewModel.enhanceCurrentPhoto {
                                     navController.navigate(FotoFixRoutes.ROUTE_COMPARE) {
