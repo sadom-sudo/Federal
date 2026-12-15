@@ -55,7 +55,8 @@ enum class EnhancementMode(
 data class EnhancementConfig(
     val mode: EnhancementMode = EnhancementMode.DEBLUR,
     val intensity: Float = 0.75f,
-    val upscaleFactor: Int = 2
+    val upscaleFactor: Int = 2,
+    val faceEnhance: Boolean = false
 )
 
 data class SamplePhoto(
