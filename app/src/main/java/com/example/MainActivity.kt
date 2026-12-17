@@ -51,8 +51,7 @@ class MainActivity : ComponentActivity() {
                             factory = { context ->
                                 AdView(context).apply {
                                     setAdSize(AdSize.BANNER)
-                                    // Test Banner Ad Unit ID (yayından önce gerçek AdMob ID'nizle değiştirilecek)
-                                    adUnitId = "ca-app-pub-3940256099942544/6300978111"
+                                    adUnitId = "ca-app-pub-5586675631179920/9292194633"
                                     loadAd(AdRequest.Builder().build())
                                 }
                             }
