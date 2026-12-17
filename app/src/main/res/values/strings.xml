@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">FotoFix AI</string>
+    <string name="app_name">FotoFix Fotoğraf Düzenleyici</string>
 
     <!-- Navigation -->
     <string name="nav_home">Ana Sayfa</string>
@@ -8,89 +8,89 @@
     <string name="nav_settings">Ayarlar</string>
 
     <!-- Brand & Hero -->
-    <string name="brand_subtitle">Stüdyo Fotoğraf İyileştirme</string>
-    <string name="hero_badge">Prototip Önizleme • Cihaz İçi Motor</string>
-    <string name="hero_title">Fotoğraflarını Tek Dokunuşla Netleştir</string>
-    <string name="hero_description">Bulanık kareleri netleştir, eski fotoğrafları onar, yüz detaylarını iyileştir ve kırpmadan yüksek kalitede kaydet.</string>
+    <string name="brand_subtitle">Hızlı Fotoğraf Düzenleyici</string>
+    <string name="hero_badge">Ücretsiz • Çevrimdışı Çalışır</string>
+    <string name="hero_title">Fotoğraflarını Tek Dokunuşla Düzenle</string>
+    <string name="hero_description">Işık ve renk dengesini otomatik iyileştir, kontrastı güçlendir, netliği artır ve kırpmadan yüksek kalitede kaydet.</string>
     <string name="hero_demo_hint">Karşılaştırmak için parmağınızla kaydırın</string>
     <string name="action_pick_photo">Galeriden Fotoğraf Seç</string>
     <string name="action_pick_photo_subtitle">Kırpmadan, orijinal en-boy oranıyla açılır</string>
 
     <!-- Home Sections -->
-    <string name="section_quick_tools">Hızlı İyileştirme Araçları</string>
+    <string name="section_quick_tools">Hızlı Düzenleme Araçları</string>
     <string name="section_sample_photos">Örnek Fotoğraflarla Hemen Dene</string>
-    <string name="section_sample_subtitle">Galerinizden fotoğraf seçmeden önce tüm akışı hemen test edin</string>
+    <string name="section_sample_subtitle">Galerinizden fotoğraf seçmeden önce tüm araçları test edin</string>
     <string name="label_try_now">Dene</string>
 
     <!-- Enhancement Modes (4 Core Tools) -->
-    <string name="mode_deblur_title">Bulanık Netleştirme</string>
+    <string name="mode_deblur_title">Netlik Artırma</string>
     <string name="mode_deblur_short">Netleştir</string>
-    <string name="mode_deblur_desc">Odak kaçmış veya hareketten bulanıklaşmış kenarları akıllı netleştirme filtresiyle belirginleştirir.</string>
+    <string name="mode_deblur_desc">Otomatik kontrast ve keskinleştirme filtresiyle kenar detaylarını daha belirgin hale getirir.</string>
 
-    <string name="mode_restore_title">Eski Fotoğraf Restorasyonu</string>
-    <string name="mode_restore_short">Restorasyon</string>
-    <string name="mode_restore_desc">Soluk, kontrastını kaybetmiş eski fotoğrafların ton dengesini ve canlılığını yeniler.</string>
+    <string name="mode_restore_title">Işık ve Renk Canlandırma</string>
+    <string name="mode_restore_short">Canlandır</string>
+    <string name="mode_restore_desc">Soluk veya karanlık fotoğrafların parlaklık, beyaz dengesi ve canlılığını yeniler.</string>
 
-    <string name="mode_face_title">Yüz Detaylarını İyileştirme</string>
-    <string name="mode_face_short">Yüz AI</string>
-    <string name="mode_face_desc">Portrelerde doğal cilt tonunu koruyarak göz, kirpik ve yüz hatlarını belirginleştirir.</string>
+    <string name="mode_face_title">Portre Işık Dengesi</string>
+    <string name="mode_face_short">Portre</string>
+    <string name="mode_face_desc">Portre fotoğraflarda gölgeleri hafifçe açar ve sıcak, doğal ton dengesi sağlar.</string>
 
-    <string name="mode_upscale_title">2x / 4x Büyütme</string>
+    <string name="mode_upscale_title">2x / 4x Boyut Büyütme</string>
     <string name="mode_upscale_short">2x / 4x</string>
-    <string name="mode_upscale_desc">Orijinal en-boy oranını bozmadan fotoğraf çözünürlüğünü 2x veya 4x ölçekte artırır.</string>
+    <string name="mode_upscale_desc">Orijinal en-boy oranını bozmadan fotoğraf çözünürlüğünü 2x veya 4x ölçekte büyütür.</string>
 
     <!-- Editor Screen -->
-    <string name="editor_title">Fotoğraf Stüdyosu</string>
+    <string name="editor_title">Fotoğraf Düzenleyici</string>
     <string name="editor_uncropped_badge">Kırpılmamış • Orijinal Oran</string>
     <string name="editor_change_photo">Değiştir</string>
-    <string name="editor_mode_section">İyileştirme Aracı</string>
+    <string name="editor_mode_section">Düzenleme Aracı</string>
     <string name="editor_scale_section">Büyütme Ölçeği</string>
-    <string name="editor_intensity_label">İyileştirme Yoğunluğu</string>
+    <string name="editor_intensity_label">Efekt Yoğunluğu</string>
     <string name="editor_preset_natural">Doğal</string>
     <string name="editor_preset_balanced">Dengeli</string>
     <string name="editor_preset_strong">Güçlü</string>
-    <string name="editor_action_enhance">Fotoğrafı İyileştir</string>
+    <string name="editor_action_enhance">Fotoğrafı Düzenle</string>
     <string name="editor_reset_zoom">Sıfırla</string>
 
     <!-- Processing Overlay -->
-    <string name="processing_title">Fotoğraf İyileştiriliyor</string>
-    <string name="processing_stage_analyze">Fotoğraf çözünürlüğü ve ışık dengesi analiz ediliyor…</string>
-    <string name="processing_stage_deblur">Kenar detayları ve netlik hesaplanıyor…</string>
-    <string name="processing_stage_face">Ton dengesi ve detaylar optimize ediliyor…</string>
+    <string name="processing_title">Fotoğraf Düzenleniyor</string>
+    <string name="processing_stage_analyze">Işık ve renk dengesi analiz ediliyor…</string>
+    <string name="processing_stage_deblur">Netlik ve kontrast uygulanıyor…</string>
+    <string name="processing_stage_face">Ton dengesi ve canlılık optimize ediliyor…</string>
     <string name="processing_stage_finalize">Orijinal oranla çıktı hazırlanıyor…</string>
 
     <!-- Compare Screen -->
     <string name="compare_title">Öncesi ve Sonrası</string>
     <string name="compare_before">Öncesi</string>
     <string name="compare_after">Sonrası</string>
-    <string name="compare_prototype_badge">Prototip Önizleme</string>
+    <string name="compare_prototype_badge">Düzenlenmiş Önizleme</string>
     <string name="compare_hold_original">Orijinali Gör</string>
     <string name="compare_showing_original">Orijinal Gösteriliyor</string>
     <string name="compare_re_enhance">Yeniden Uygula</string>
     <string name="compare_save_to_gallery">Telefona Kaydet</string>
     <string name="compare_saving">Kaydediliyor…</string>
     <string name="compare_saved_success">Fotoğraf cihazınıza kaydedildi</string>
-    <string name="compare_saved_path">Pictures / FotoFix AI klasörüne kaydedildi</string>
+    <string name="compare_saved_path">Pictures / FotoFix klasörüne kaydedildi</string>
     <string name="compare_share">Paylaş</string>
     <string name="compare_new_photo">Yeni Fotoğraf</string>
     <string name="compare_edit_again">Düzenle</string>
 
     <!-- Tools Screen -->
-    <string name="tools_title">Yapay Zekâ Araçları</string>
-    <string name="tools_subtitle">Bir araca dokunarak seçili modda fotoğraf yükleyin ve iyileştirmeyi başlatın</string>
+    <string name="tools_title">Düzenleme Araçları</string>
+    <string name="tools_subtitle">Bir araca dokunarak seçili modda fotoğraf yükleyin ve düzenlemeye başlayın</string>
     <string name="tools_select_and_start">Fotoğraf Seç ve Başlat</string>
     <string name="tools_try_sample">Örnekle Dene</string>
-    <string name="tools_pipeline_badge">Prototip Motor • API\'ye Hazır</string>
+    <string name="tools_pipeline_badge">Cihaz İçi Hızlı İşlem</string>
 
     <!-- History Screen -->
     <string name="history_title">Geçmiş</string>
     <string name="history_subtitle">Karşılaştırma ekranında açmak için bir fotoğrafa dokunun</string>
-    <string name="history_empty_title">Henüz işlenmiş fotoğraf yok</string>
-    <string name="history_empty_desc">Galerinizden bir fotoğraf seçerek veya örnek bir görselle ilk iyileştirmenizi başlatın.</string>
+    <string name="history_empty_title">Henüz düzenlenmiş fotoğraf yok</string>
+    <string name="history_empty_desc">Galerinizden bir fotoğraf seçerek veya örnek bir görselle ilk düzenlemenizi başlatın.</string>
     <string name="history_clear_all">Temizle</string>
     <string name="history_cleared_snackbar">İşlem geçmişi temizlendi</string>
     <string name="history_saved_badge">Cihaza Kaydedildi</string>
-    <string name="history_processed_badge">İşlendi</string>
+    <string name="history_processed_badge">Düzenlendi</string>
     <string name="history_delete_item">Geçmişten sil</string>
 
     <!-- Settings Screen -->
@@ -113,15 +113,15 @@
     <string name="settings_clear_dialog_body">Uygulama içindeki tüm işlem geçmişi listesi silinecektir. Galerinize kaydettiğiniz fotoğraflar etkilenmez.</string>
     <string name="settings_clear_dialog_confirm">Evet, Temizle</string>
     <string name="settings_clear_dialog_cancel">Vazgeç</string>
-    <string name="settings_engine_section">Yapay Zekâ Motoru</string>
-    <string name="settings_engine_active_title">Cihaz İçi Prototip Önizleme Motoru</string>
-    <string name="settings_engine_active_desc">Aktif • Ücretli API çağrısı yapmadan cihaz içinde netlik, kontrast ve ölçekleme önizlemesi uygular.</string>
-    <string name="settings_engine_api_title">Bulut Yapay Zekâ API Bağlantısı</string>
-    <string name="settings_engine_api_desc">Gerçek yapay zekâ sunucu entegrasyonu sonraki aşamada eklenecektir.</string>
-    <string name="badge_coming_soon">Yakında</string>
+    <string name="settings_engine_section">İşlem Motoru</string>
+    <string name="settings_engine_active_title">Cihaz İçi Otomatik Düzenleme Motoru</string>
+    <string name="settings_engine_active_desc">Aktif • Fotoğraflarınızı sunucuya göndermeden cihaz içinde hızlıca düzenler.</string>
+    <string name="settings_engine_api_title">Gizlilik Güvencesi</string>
+    <string name="settings_engine_api_desc">Fotoğraflarınız yalnızca telefonunuzda işlenir ve hiçbir yere yüklenmez.</string>
+    <string name="badge_coming_soon">Çevrimdışı</string>
     <string name="settings_about_section">Uygulama Hakkında</string>
-    <string name="settings_about_title">FotoFix AI — Prototip Sürüm 1.0</string>
-    <string name="settings_about_desc">Bu sürüm çalışan arayüz ve cihaz içi prototip önizleme filtresi ile sunulmaktadır. Fotoğraflarınız cihazınızdan dışarı gönderilmez; gerçek yapay zekâ API bağlantısı bir sonraki aşamada devreye alınacaktır.</string>
+    <string name="settings_about_title">FotoFix Fotoğraf Düzenleyici — Sürüm 1.0</string>
+    <string name="settings_about_desc">Hızlı, ücretsiz ve çevrimdışı çalışan fotoğraf düzenleyici. Işık dengesi, renk canlılığı, netlik artırma ve 2x / 4x boyut büyütme araçlarını sunar.</string>
 
     <!-- General & Accessibility -->
     <string name="cd_back">Geri dön</string>
